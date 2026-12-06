@@ -1,1 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Wheeler World</title>
+<meta name="description" content="Welcome to A Wheeler World. An AI-curious hobbyist with a passion for creating good websites. Home of Flight Chalker.">
+<link rel="canonical" href="https://awheelerworld.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A Wheeler World">
+<meta property="og:description" content="An AI-curious hobbyist with a passion for creating good websites.">
+<meta property="og:url" content="https://awheelerworld.com/">
+<meta name="theme-color" content="#101510">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101510'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='17' font-weight='700' fill='%23e8c840'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#101510;--panel:#182018;--line:#2c3a2d;
+  --green:#4a7c59;--gl:#6fae82;--amber:#e8c840;--text:#ece5d3;--dim:#9aa592;
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;--sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:1.05rem;line-height:1.65;min-height:100vh;
+  background-image:radial-gradient(60rem 30rem at 85% -5%,rgba(74,124,89,.28),transparent 70%),radial-gradient(40rem 25rem at -10% 105%,rgba(232,200,64,.07),transparent 70%);
+  padding-left:max(1.25rem,env(safe-area-inset-left));padding-right:max(1.25rem,env(safe-area-inset-right));
+  padding-top:max(1.25rem,env(safe-area-inset-top));padding-bottom:max(1.25rem,env(safe-area-inset-bottom))}
+a{color:var(--amber);text-underline-offset:3px}
+a:hover{color:#fff}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+.wrap{max-width:62rem;margin:0 auto}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:.5rem 0 3rem;gap:1rem;flex-wrap:wrap}
+.mark{font-family:var(--serif);font-weight:700;font-size:1.15rem;letter-spacing:.01em;color:var(--text);text-decoration:none}
+.mark b{color:var(--amber);font-weight:700}
+nav a{margin-left:1.4rem;font-size:.95rem;color:var(--dim);text-decoration:none;padding:.4rem 0;display:inline-block}
+nav a:hover{color:var(--amber)}
+.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:3rem;align-items:center;padding-bottom:4.5rem}
+.eyebrow{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gl);font-weight:700;margin-bottom:1rem}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h1 .wt{display:block;font-size:.6em;font-weight:500;color:var(--dim);letter-spacing:0;margin-bottom:.15em}
+h1 em{font-style:italic;font-weight:500;color:var(--amber)}
+.lede{font-size:1.2rem;color:var(--dim);margin-top:1.4rem;max-width:34rem}
+.tags{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.8rem;list-style:none}
+.tags li{border:1px solid var(--line);background:var(--panel);padding:.45rem .9rem;border-radius:999px;font-size:.92rem}
+.portrait{justify-self:center;width:min(100%,19rem);aspect-ratio:4/5;border-radius:11rem 11rem 1.2rem 1.2rem;overflow:hidden;border:1px solid var(--line);background:var(--panel);position:relative;box-shadow:0 1.5rem 3rem rgba(0,0,0,.35)}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.portrait .initials{display:none;position:absolute;inset:0;align-items:center;justify-content:center;font-family:var(--serif);font-size:5rem;font-weight:700;color:var(--amber);background:linear-gradient(160deg,#1f2c20,#142016)}
+.portrait.nophoto img{display:none}
+.portrait.nophoto .initials{display:flex}
+section{padding:3rem 0;border-top:1px solid var(--line)}
+h2{font-family:var(--serif);font-weight:700;font-size:1.8rem;letter-spacing:-.01em;margin-bottom:1.4rem}
+.about p{max-width:38rem;color:var(--text)}
+.about p+p{margin-top:1rem;color:var(--dim)}
+.card{display:grid;grid-template-columns:auto 1fr auto;gap:1.4rem;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.5rem;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--amber);transform:translateY(-2px);color:inherit}
+.card .ico{width:3.6rem;height:3.6rem;border-radius:12px;background:#141814;display:flex;align-items:center;justify-content:center;border:1px solid var(--line)}
+.card h3{font-family:var(--serif);font-size:1.35rem}
+.card p{color:var(--dim);font-size:.98rem;margin-top:.2rem}
+.card .go{color:var(--amber);font-weight:700;white-space:nowrap}
+.contact p{color:var(--dim);max-width:36rem}
+.mail{display:inline-block;margin-top:1rem;font-family:var(--serif);font-size:1.5rem;font-weight:500;overflow-wrap:anywhere}
+footer{padding:2.5rem 0 1rem;border-top:1px solid var(--line);color:var(--dim);font-size:.88rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;gap:2.2rem;padding-bottom:3rem}
+  .portrait{order:-1;width:min(100%,14rem)}
+  nav a{margin-left:0;margin-right:1.2rem}
+  .card{grid-template-columns:auto 1fr;}
+  .card .go{grid-column:1 / -1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="/">A <b>Wheeler</b> World</a>
+    <nav aria-label="Main"><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+  </header>
 
+  <main>
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Hello and welcome</p>
+        <h1><span class="wt">Welcome to</span> <em>A Wheeler World</em></h1>
+        <p class="lede">An AI-curious hobbyist with a passion for creating good websites.</p>
+        <ul class="tags" aria-label="A little about me">
+          <li>AI-curious hobbyist</li>
+          <li>Passionate about good websites</li>
+          <li>Completely self-taught</li>
+        </ul>
+      </div>
+      <div class="portrait" id="portrait">
+        <img src="photo.jpg" alt="Adam Wheeler" onerror="document.getElementById('portrait').classList.add('nophoto')">
+        <div class="initials" aria-hidden="true">AW</div>
+      </div>
+    </div>
+
+    <section id="about" class="about">
+      <h2>About</h2>
+      <p>I'm Adam. I'm a hobbyist who loves making websites that are clear, useful and good to use, and I'm endlessly curious about what AI can help me build.</p>
+      <p>I'm completely self-taught, and I think of myself as an AI web worker: I plan, test and refine, and I get things built with AI as my workmate.</p>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <a class="card" href="https://flightchalker.co.uk" rel="noopener">
+        <span class="ico" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="#4a7c59" stroke-width="1.6"/><circle cx="16" cy="16" r="9" stroke="#4a7c59" stroke-width="1.2"/><circle cx="16" cy="16" r="4" fill="#e8c840"/></svg>
+        </span>
+        <span>
+          <h3>Flight Chalker</h3>
+          <p>A darts league and scoring platform: run a league, keep score, track your stats and practise your game.</p>
+        </span>
+        <span class="go">Visit site →</span>
+      </a>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Contact</h2>
+      <p>Want to say hello or ask about something I've built? Drop me an email.</p>
+      <a class="mail" href="mailto:info@awheelerworld.com">info@awheelerworld.com</a>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="yr">2026</span> A Wheeler World</span>
+    <span>Also built by me: <a href="https://flightchalker.co.uk" rel="noopener">Flight Chalker</a></span>
+  </footer>
+</div>
+<script>try{document.getElementById('yr').textContent=new Date().getFullYear();}catch(e){}</script>
+</body>
+</html>
